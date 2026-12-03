@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse — Personal Life Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- Top Header -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="brand">
+                    <div class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5" />
+                            <path d="M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <h1 id="greeting-heading">Good morning, <button id="user-name-btn" class="inline-edit-btn"
+                                title="Click to change your name">Tamilarasan</button></h1>
+                        <div class="datetime-row" aria-live="off">
+                            <span id="live-date" class="live-date">Loading date...</span>
+                            <span class="live-clock-pill" title="Live clock">
+                                <span class="live-dot" aria-hidden="true"></span>
+                                <time id="live-clock" class="live-clock">--:--:--</time>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="topbar-center">
+                <div class="daily-quote-banner" aria-label="Daily quote">
+                    <div class="quote-banner-head">
+                        <span class="intention-label">DAILY QUOTE</span>
+                        <div class="quote-banner-meta">
+                            <span id="quote-author" class="quote-author"></span>
+                            <button id="next-quote-btn" class="text-btn" title="Show next quote">New quote ↻</button>
+                        </div>
+                    </div>
+                    <p id="quote-text" class="quote-banner-text"></p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="view-tabs" role="tablist" aria-label="Dashboard sections">
+                    <button class="view-tab active" data-view="all" role="tab" aria-selected="true">Overview</button>
+                    <button class="view-tab" data-view="productivity" role="tab" aria-selected="false">Tasks &amp;
+                        Weekly</button>
+                    <button class="view-tab" data-view="wellness" role="tab" aria-selected="false">Habits &amp;
+                        Health</button>
+                </div>
+
+                <div class="header-actions">
+                    <button id="theme-toggle-btn" class="icon-btn" title="Toggle Dark/Light Theme (T)"
+                        aria-label="Toggle theme">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5" />
+                            <line x1="12" y1="1" x2="12" y2="3" />
+                            <line x1="12" y1="21" x2="12" y2="23" />
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                            <line x1="1" y1="12" x2="3" y2="12" />
+                            <line x1="21" y1="12" x2="23" y2="12" />
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                    </button>
+                    <button id="data-modal-btn" class="icon-btn" title="Backup, Restore &amp; Settings"
+                        aria-label="Open data and settings modal">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPI Summary Strip -->
+        <section class="kpi-strip" aria-label="Daily overview metrics">
+            <div class="kpi-card">
+                <div class="kpi-icon kpi-accent-indigo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="9 11 12 14 22 4" />
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                    </svg>
+                </div>
+                <div class="kpi-body">
+                    <span class="kpi-label">Tasks Done</span>
+                    <strong class="kpi-value" id="kpi-tasks">0 / 0</strong>
+                </div>
+                <span class="kpi-pill" id="kpi-tasks-pct">0%</span>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon kpi-accent-amber" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                </div>
+                <div class="kpi-body">
+                    <span class="kpi-label">Weekly Score</span>
+                    <strong class="kpi-value" id="kpi-weekly-score">0%</strong>
+                </div>
+                <span class="kpi-pill" id="kpi-weekly-best">Best: —</span>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon kpi-accent-emerald" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                    </svg>
+                </div>
+                <div class="kpi-body">
+                    <span class="kpi-label">Today's Habits</span>
+                    <strong class="kpi-value" id="kpi-habits">0 / 0</strong>
+                </div>
+                <span class="kpi-pill" id="kpi-streak">0d best</span>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon kpi-accent-rose" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                </div>
+                <div class="kpi-body">
+                    <span class="kpi-label">Hydration &amp; Mood</span>
+                    <strong class="kpi-value" id="kpi-wellness">0 / 8 cups</strong>
+                </div>
+                <span class="kpi-pill" id="kpi-mood-badge">—</span>
+            </div>
+        </section>
+
+        <!-- Main Bento Grid -->
+        <main class="dashboard-grid" id="dashboard-grid">
+            <!-- 1. TASKS WIDGET -->
+            <section class="card card-tasks" data-group="productivity">
+                <div class="card-header">
+                    <div class="card-title-wrap">
+                        <h2>Tasks &amp; Priorities</h2>
+                        <span class="badge" id="tasks-remaining-badge">0 left</span>
+                    </div>
+                    <div class="card-actions">
+                        <button id="clear-completed-tasks" class="text-btn" title="Remove completed tasks">Clear
+                            done</button>
+                    </div>
+                </div>
+
+                <div class="progress-track" aria-label="Task completion progress">
+                    <div class="progress-fill" id="tasks-progress-fill" style="width: 0%"></div>
+                </div>
+
+                <form id="task-form" class="inline-form">
+                    <input type="text" id="task-title-input" placeholder="Add a task... (Press N)" required
+                        maxlength="120" aria-label="New task title" />
+                    <select id="task-priority-select" aria-label="Task priority">
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="low">Low</option>
+                    </select>
+                    <select id="task-category-select" aria-label="Task category">
+                        <option value="Work">Work</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Health">Health</option>
+                        <option value="Errands">Errands</option>
+                    </select>
+                    <input type="date" id="task-due-input" aria-label="Task due date" />
+                    <button type="submit" class="btn-primary">Add</button>
+                </form>
+
+                <div class="filter-bar">
+                    <div class="chip-group" role="group" aria-label="Filter tasks">
+                        <button class="chip active" data-task-filter="all">All</button>
+                        <button class="chip" data-task-filter="active">Active</button>
+                        <button class="chip" data-task-filter="completed">Completed</button>
+                        <button class="chip" data-task-filter="high">High Priority</button>
+                    </div>
+                    <input type="search" id="task-search-input" class="search-input" placeholder="Search..."
+                        aria-label="Search tasks" />
+                </div>
+
+                <ul id="task-list" class="item-list scroll-area" aria-live="polite"></ul>
+            </section>
+
+            <!-- 2. TO-DO LIST (COLLEGE, MORNING ROUTINE, NIGHT ROUTINE) -->
+            <section class="card card-todo-routines" data-group="productivity">
+                <div class="card-header">
+                    <div class="card-title-wrap">
+                        <h2>Daily To-Do List</h2>
+                        <span class="badge" id="routine-todo-badge">0 / 0 done</span>
+                    </div>
+                    <button id="reset-routines-btn" class="text-btn"
+                        title="Uncheck Morning and Night routines for a new day">Reset routines</button>
+                </div>
+
+                <div class="progress-track" aria-label="Daily to-do completion progress">
+                    <div class="progress-fill" id="routine-progress-fill" style="width: 0%"></div>
+                </div>
+
+                <form id="routine-todo-form" class="inline-form compact-form">
+                    <input type="text" id="routine-todo-input" placeholder="Add to College, Morning or Night list..."
+                        required maxlength="100" aria-label="New to-do item" />
+                    <select id="routine-category-select" aria-label="To-do list category">
+                        <option value="college">🎓 College</option>
+                        <option value="morning">🌅 Morning Routine</option>
+                        <option value="night">🌙 Night Routine</option>
+                    </select>
+                    <button type="submit" class="btn-primary">Add</button>
+                </form>
+
+                <div class="chip-group" role="group" aria-label="Filter daily to-do lists">
+                    <button class="chip active" data-routine-filter="all">All</button>
+                    <button class="chip" data-routine-filter="college">🎓 College</button>
+                    <button class="chip" data-routine-filter="morning">🌅 Morning Routine</button>
+                    <button class="chip" data-routine-filter="night">🌙 Night Routine</button>
+                </div>
+
+                <div id="routine-todo-sections" class="routine-sections scroll-area" aria-live="polite"></div>
+            </section>
+
+            <!-- 3. HABIT TRACKER -->
+            <section class="card card-habits" data-group="wellness">
+                <div class="card-header">
+                    <div class="card-title-wrap">
+                        <h2>Daily Habits</h2>
+                        <span class="badge" id="habits-rate-badge">0% today</span>
+                    </div>
+                </div>
+
+                <form id="habit-form" class="inline-form compact-form">
+                    <select id="habit-icon-select" aria-label="Habit icon">
+                        <option value="💧">💧</option>
+                        <option value="🏃">🏃</option>
+                        <option value="📚">📚</option>
+                        <option value="🧘">🧘</option>
+                        <option value="🥗">🥗</option>
+                        <option value="💤">💤</option>
+                        <option value="✍️">✍️</option>
+                        <option value="🎸">🎸</option>
+                    </select>
+                    <input type="text" id="habit-name-input" placeholder="Add a daily habit..." required maxlength="50"
+                        aria-label="New habit name" />
+                    <button type="submit" class="btn-primary">Add</button>
+                </form>
+
+                <div class="habit-table-wrap scroll-area">
+                    <div class="habit-header-row" id="habit-days-header"></div>
+                    <div id="habit-list" class="habit-rows" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <!-- 5. WELLNESS, MOOD & HYDRATION -->
+            <section class="card card-wellness" data-group="wellness">
+                <div class="card-header">
+                    <div class="card-title-wrap">
+                        <h2>Wellness Check-In</h2>
+                        <span class="badge" id="wellness-date-badge">Today</span>
+                    </div>
+                </div>
+
+                <div class="wellness-grid">
+                    <div class="wellness-block">
+                        <div class="mini-section-head">
+                            <span>How are you feeling?</span>
+                            <span id="selected-mood-label" class="muted-text">Not logged</span>
+                        </div>
+                        <div class="mood-selector" role="group" aria-label="Select today's mood">
+                            <button class="mood-btn" data-mood="Energized" data-score="5"
+                                title="Energized"><span>⚡</span><small>Energized</small></button>
+                            <button class="mood-btn" data-mood="Good" data-score="4"
+                                title="Good"><span>😊</span><small>Good</small></button>
+                            <button class="mood-btn" data-mood="Calm" data-score="3"
+                                title="Calm"><span>😌</span><small>Calm</small></button>
+                            <button class="mood-btn" data-mood="Tired" data-score="2"
+                                title="Tired"><span>😴</span><small>Tired</small></button>
+                            <button class="mood-btn" data-mood="Stressed" data-score="1"
+                                title="Stressed"><span>😣</span><small>Stressed</small></button>
+                        </div>
+                    </div>
+
+                    <div class="wellness-block">
+                        <div class="mini-section-head">
+                            <span>Energy Level</span>
+                            <strong id="energy-value-label">7 / 10</strong>
+                        </div>
+                        <input type="range" id="energy-slider" min="1" max="10" value="7"
+                            aria-label="Energy level from 1 to 10" />
+                    </div>
+
+                    <div class="wellness-block">
+                        <div class="mini-section-head">
+                            <span>Hydration Tracker</span>
+                            <div class="hydration-controls">
+                                <button id="water-minus-btn" class="mini-round-btn"
+                                    aria-label="Decrease water cups">−</button>
+                                <span id="water-count-label">0 / 8</span>
+                                <button id="water-plus-btn" class="mini-round-btn"
+                                    aria-label="Increase water cups">+</button>
+                            </div>
+                        </div>
+                        <div class="water-cups" id="water-cups-grid" aria-label="Water cups progress"></div>
+                    </div>
+
+                    <div class="wellness-block">
+                        <div class="mini-section-head">
+                            <span>7-Day Mood Trend</span>
+                            <span class="muted-text" id="mood-avg-label">Avg —</span>
+                        </div>
+                        <div id="mood-sparkline" class="sparkline-box" aria-label="7-day mood trend chart"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. WEATHER -->
+            <section class="card card-weather" data-group="wellness">
+                <div class="card-header">
+                    <div class="card-title-wrap">
+                        <h2>Weather</h2>
+                        <span class="badge" id="weather-city-badge">Chennai</span>
+                    </div>
+                    <div class="weather-header-actions">
+                        <button id="weather-unit-btn" class="chip" title="Toggle Celsius / Fahrenheit">°C</button>
+                        <button id="weather-geo-btn" class="icon-btn-sm" title="Use current location"
+                            aria-label="Use current location">📍</button>
+                        <button id="weather-refresh-btn" class="icon-btn-sm" title="Refresh weather"
+                            aria-label="Refresh weather">↻</button>
+                    </div>
+                </div>
+
+                <form id="weather-form" class="inline-form compact-form">
+                    <input type="text" id="weather-city-input" placeholder="Search city (e.g. Chennai, London)..."
+                        maxlength="60" aria-label="City name for weather" />
+                    <button type="submit" class="btn-primary">Go</button>
+                </form>
+
+                <div id="weather-body" class="weather-body" aria-live="polite">
+                    <div class="weather-current">
+                        <div class="weather-main-left">
+                            <span id="weather-icon" class="weather-emoji" aria-hidden="true">☀️</span>
+                            <div>
+                                <div id="weather-temp" class="weather-temp">--°</div>
+                                <div id="weather-desc" class="muted-text">Loading weather...</div>
+                            </div>
+                        </div>
+                        <div class="weather-stats">
+                            <div><span class="muted-text">Feels</span> <strong id="weather-feels">--°</strong></div>
+                            <div><span class="muted-text">Humidity</span> <strong id="weather-humidity">--%</strong>
+                            </div>
+                            <div><span class="muted-text">Wind</span> <strong id="weather-wind">-- km/h</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="weather-forecast" id="weather-forecast" aria-label="5-day weather forecast"></div>
+                    <span id="weather-updated" class="muted-text weather-updated"></span>
+                </div>
+            </section>
+
+            <!-- 5. WEEKLY PRODUCTIVITY OVERVIEW -->
+            <section class="card card-weekly" data-group="productivity">
+                <div class="card-header">
+                    <div class="card-title-wrap">
+                        <h2>Weekly Productivity Overview</h2>
+                        <span class="badge" id="weekly-score-badge">0% avg</span>
+                    </div>
+                    <div class="weekly-header-right">
+                        <div class="weekly-legend" aria-hidden="true">
+                            <span class="legend-item"><i class="legend-dot legend-tasks"></i>Tasks</span>
+                            <span class="legend-item"><i class="legend-dot legend-habits"></i>Habits</span>
+                        </div>
+                        <button id="edit-weekly-goal-btn" class="text-btn" title="Edit weekly task goal">Set Task
+                            Goal</button>
+                    </div>
+                </div>
+
+                <div class="weekly-stats-grid">
+                    <div class="weekly-stat-box">
+                        <span class="muted-text">Productivity Score</span>
+                        <strong id="weekly-score-val">0%</strong>
+                        <small id="weekly-best-day" class="muted-text">Best day: —</small>
+                    </div>
+                    <div class="weekly-stat-box">
+                        <span class="muted-text">Tasks Completed</span>
+                        <strong id="weekly-tasks-val">0</strong>
+                        <small id="weekly-tasks-open" class="muted-text">0 active remaining</small>
+                    </div>
+                    <div class="weekly-stat-box">
+                        <span class="muted-text">Habit Consistency</span>
+                        <strong id="weekly-habits-val">0%</strong>
+                        <small id="weekly-habits-checks" class="muted-text">0 / 0 check-ins</small>
+                    </div>
+                    <div class="weekly-stat-box">
+                        <span class="muted-text">Weekly Mood Avg</span>
+                        <strong id="weekly-mood-val">—</strong>
+                        <small id="weekly-mood-days" class="muted-text">0 / 7 days logged</small>
+                    </div>
+                </div>
+
+                <div class="weekly-goal-wrap">
+                    <div class="mini-section-head">
+                        <span>Weekly Task Target</span>
+                        <span id="weekly-goal-label">0 / 21 tasks</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="weekly-goal-progress" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="weekly-chart" id="weekly-productivity-chart" aria-label="7-day productivity overview chart">
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Settings & Backup Modal -->
+    <div id="data-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title">Dashboard Settings &amp; Data</h3>
+                <button id="close-modal-btn" class="icon-btn-sm" aria-label="Close modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-row">
+                    <div>
+                        <strong>Display Name</strong>
+                        <p class="muted-text">Personalize your dashboard greeting</p>
+                    </div>
+                    <input type="text" id="settings-name-input" maxlength="30" aria-label="Your display name" />
+                </div>
+                <div class="setting-row">
+                    <div>
+                        <strong>Daily Hydration Goal (cups)</strong>
+                        <p class="muted-text">Default is 8 cups per day</p>
+                    </div>
+                    <input type="number" id="settings-water-input" min="1" max="20" aria-label="Daily hydration goal" />
+                </div>
+                <hr class="divider" />
+                <div class="modal-actions-grid">
+                    <button id="export-data-btn" class="btn-secondary">Export JSON Backup</button>
+                    <label class="btn-secondary file-btn">
+                        Import JSON Backup
+                        <input type="file" id="import-data-input" accept="application/json" hidden />
+                    </label>
+                    <button id="reset-sample-btn" class="btn-secondary">Restore Sample Data</button>
+                    <button id="clear-all-btn" class="btn-danger">Clear All Data</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <span class="muted-text">Shortcuts: <kbd>N</kbd> New Task · <kbd>T</kbd> Theme</span>
+                <button id="save-settings-btn" class="btn-primary">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
